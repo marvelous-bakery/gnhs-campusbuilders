@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#102b45">
+  <meta name="description" content="Private registration workspace for Gumaca NHS Campus Builders.">
+  <title>Campus Builders · Office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="campus-ledger.css">
+  <script src="campus-ledger.js" defer></script>
+</head>
+<body class="office-page">
+  <main class="office-shell">
+    <header class="office-header">
+      <a class="office-brand" href="index.html" aria-label="Campus Builders home">
+        <img src="logo.webp" alt="" width="46" height="46">
+        <span><strong>Campus Builders</strong><small>Gumaca National High School</small></span>
+      </a>
+      <a class="back-link" href="index.html">Back to site <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="login-wrap" id="loginView" aria-labelledby="loginTitle">
+      <div class="login-mark"><img src="logo.webp" alt="Campus Builders" width="68" height="68"></div>
+      <p class="eyebrow">Private workspace</p>
+      <h1 id="loginTitle">Welcome back.</h1>
+      <p class="login-copy">Sign in to review Campus Builders registrations.</p>
+      <form id="loginForm" class="login-form">
+        <label for="adminPassword">Administrator password</label>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" required maxlength="1024">
+        <button class="action-button primary-button" type="submit" id="loginButton">Sign in</button>
+      </form>
+      <p class="feedback" id="loginFeedback" role="status" aria-live="polite"></p>
+      <p class="login-footnote">Authorized coordinators only.</p>
+    </section>
+
+    <section class="dashboard" id="dashboardView" hidden aria-labelledby="dashboardTitle">
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">Campus Builders · Office</p>
+          <h1 id="dashboardTitle">Registration desk</h1>
+          <p class="dashboard-description">A private view of student registrations received through the website.</p>
+        </div>
+        <div class="header-actions">
+          <span class="secure-indicator"><i aria-hidden="true"></i> Private session</span>
+          <button class="action-button quiet-button" id="logoutButton" type="button">Sign out</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="Registration overview">
+        <article class="stat-panel stat-primary"><span>Total registrations</span><strong id="totalCount">—</strong><small>Stored securely in Cloudflare D1</small></article>
+        <article class="stat-panel"><span>Loaded on this page</span><strong id="loadedCount">—</strong><small>Current result page</small></article>
+        <article class="stat-panel"><span>Verified</span><strong id="verifiedCount">—</strong><small>Ready for follow-up</small></article>
+        <article class="stat-panel"><span>Spam</span><strong id="spamCount">—</strong><small>Flagged submissions</small></article>
+      </div>
+
+      <section class="records-panel" aria-labelledby="recordsTitle">
+        <div class="records-heading">
+          <div><p class="eyebrow">Incoming responses</p><h2 id="recordsTitle">Student registrations</h2></div>
+          <div class="records-actions">
+            <button class="action-button quiet-button" id="exportButton" type="button">Export CSV</button>
+            <button class="action-button primary-button" id="refreshButton" type="button">↻ <span>Refresh</span></button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search name, grade, section or contact" autocomplete="off"></label>
+          <label class="filter-select"><span>Show</span><select id="stateFilter"><option value="all">All registrations</option><option value="verified">Verified</option><option value="spam">Spam</option></select></label>
+        </div>
+        <p class="list-feedback" id="listFeedback" role="status" aria-live="polite">Loading registrations…</p>
+        <div class="submission-list" id="submissionList" aria-live="polite"></div>
+        <div class="pagination"><span id="pageLabel">Page 1</span><div><button class="action-button quiet-button" id="previousPage" type="button" disabled>Previous</button><button class="action-button quiet-button" id="nextPage" type="button" disabled>Next</button></div></div>
+        <p class="privacy-note">Student contact details are private. Only use them for Campus Builders coordination and do not share or export them to public spaces.</p>
+      </section>
+      <footer class="office-footer"><span>Gumaca NHS Campus Builders</span><span>Registration workspace</span></footer>
+    </section>
+  </main>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="dialog-heading"><div><p class="eyebrow">Registration details</p><h2 id="detailTitle">Student</h2></div><button class="icon-button" id="closeDetails" type="button" aria-label="Close details">×</button></div>
+    <dl class="detail-grid" id="detailGrid"></dl>
+    <p class="detail-meta" id="detailMeta"></p>
+    <div class="dialog-actions"><button class="action-button quiet-button" id="closeDetailsBottom" type="button">Close</button></div>
+  </dialog>
+</body>
+</html>
