@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /campus-ledger-7e2c9b4a.html
+Disallow: /api/admin/
+Disallow: /api/admin-session
