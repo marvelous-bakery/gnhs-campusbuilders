@@ -1,3 +1,8 @@
 name = "gnhs-campusbuilders"
 compatibility_date = "2026-12-30"
 pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gnhs-campusbuilders-db"
+database_id = "70ab6236-25a8-45eb-96b0-477946169243"
