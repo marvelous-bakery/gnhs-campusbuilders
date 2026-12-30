@@ -3,3 +3,49 @@
 @media(max-width:820px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.submission-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}.submission-row .row-meta{grid-column:1;grid-row:2}.submission-row .state-pill{grid-column:2;grid-row:1;justify-self:end}.submission-row .row-actions{grid-column:1/-1;justify-content:flex-start;border-top:1px solid #edf1f4;padding-top:7px}.dashboard-heading{align-items:flex-start;flex-direction:column}.header-actions{width:100%;justify-content:space-between}}
 @media(max-width:560px){.office-shell{width:calc(100% - 26px);padding-top:14px}.office-header{padding-bottom:14px}.office-brand img{width:40px;height:40px}.office-brand strong{font-size:.88rem}.office-brand small{font-size:.62rem}.back-link{font-size:.7rem}.login-wrap{margin:52px auto 65px;padding:27px 22px;border-radius:19px}.dashboard{padding-top:27px}.dashboard-heading h1{font-size:2rem}.dashboard-description{font-size:.78rem}.header-actions{gap:8px}.secure-indicator{font-size:.65rem}.stats-grid{gap:8px}.stat-panel{padding:14px 13px;border-radius:13px}.stat-panel span{font-size:.64rem}.stat-panel strong{font-size:1.7rem;margin:10px 0 4px}.stat-panel small{font-size:.58rem}.records-panel{padding:16px 12px;border-radius:16px}.records-heading{align-items:flex-start;flex-direction:column}.records-heading h2{font-size:1.25rem}.records-actions{width:100%}.records-actions button{flex:1}.filter-bar{flex-direction:column}.filter-select{justify-content:space-between}.filter-select select{flex:1}.submission-row{padding:13px 10px;grid-template-columns:minmax(0,1fr) auto}.student-cell strong{font-size:.76rem}.row-meta{font-size:.68rem}.row-actions{gap:3px}.text-action{padding:7px 5px;font-size:.65rem}.pagination{align-items:flex-start;flex-direction:column}.pagination>div{width:100%}.pagination .action-button{flex:1}.office-footer{font-size:.58rem}.detail-dialog{padding:19px}.detail-grid{grid-template-columns:1fr 1fr;gap:0 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Mobile registration cards: keep date and contact on separate rows. */
+@media (max-width: 820px) {
+  .submission-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .submission-row .student-cell {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .submission-row .state-pill {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .submission-row .row-meta:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .submission-row .row-meta:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .submission-row .row-meta {
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+
+  .submission-row .row-actions {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+}
